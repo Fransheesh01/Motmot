@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Monthsary ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg,#ffd6e7,#fff5f8);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+}
+
+.container {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.1);
+    max-width: 800px;
+    width: 100%;
+    animation: fadeIn 1s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from {opacity: 0; transform: translateY(20px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+h1 {
+    color: #ff4d88;
+}
+
+.subtitle {
+    color: #666;
+    margin-bottom: 20px;
+}
+
+#countdown {
+    font-size: 2rem;
+    font-weight: bold;
+    color: #ff4d88;
+    margin-top: 20px;
+}
+
+.time-box {
+    display: inline-block;
+    margin: 10px;
+}
+
+.time-box span {
+    display: block;
+    font-size: 3rem;
+}
+
+#surprise {
+    display: none;
+    animation: fadeIn 1s ease-in-out;
+}
+
+video {
+    width: 100%;
+    max-width: 700px;
+    border-radius: 15px;
+    margin-top: 20px;
+}
+
+.letter {
+    margin-top: 20px;
+    line-height: 1.8;
+    color: #444;
+}
+</style>
+</head>
+
+<body>
+
+<!-- OPTIONAL MUSIC (replace later if you upload music) -->
+<audio autoplay loop>
+    <source src="" type="audio/mpeg">
+</audio>
+
+<div class="container">
+
+    <div id="countdownSection">
+        <h1>Do You Remember</h1>
+        <p class="subtitle">Hmmm?</p>
+
+        <div id="countdown">
+            <div class="time-box">
+                <span id="days">0</span>Days
+            </div>
+
+            <div class="time-box">
+                <span id="hours">0</span>Hours
+            </div>
+
+            <div class="time-box">
+                <span id="minutes">0</span>Minutes
+            </div>
+
+            <div class="time-box">
+                <span id="seconds">0</span>Seconds
+            </div>
+        </div>
+    </div>
+
+    <div id="surprise">
+
+        <h1>❤️ Happy Monthsary ❤️</h1>
+
+        <div class="letter">
+            <p>Thank you for being part of my life.</p>
+
+            <p>
+                Even though we're celebrating from different places this time,
+                my heart is still celebrating with you.
+            </p>
+
+            <p>
+                Thank you for the memories, the laughs, the conversations,
+                and all the moments we've shared together.
+            </p>
+
+            <p>
+                Every month with you becomes another beautiful chapter
+                of our story.
+            </p>
+
+            <p>Happy Monthsary, love. ❤️</p>
+        </div>
+
+        <!-- YOUR UPLOADED VIDEO -->
+        <video controls>
+            <source src="https://res.cloudinary.com/dexjyy6uz/video/upload/v1781361316/MOTMOT_fgss0l.mp4" type="video/mp4">
+        </video>
+
+    </div>
+
+</div>
+
+<script>
+const targetDate = new Date("2026-06-19T00:00:00+08:00").getTime();
+
+const timer = setInterval(() => {
+
+    const now = new Date().getTime();
+    const distance = targetDate - now;
+
+    if (distance <= 0) {
+        clearInterval(timer);
+
+        document.getElementById("countdownSection").style.display = "none";
+        document.getElementById("surprise").style.display = "block";
+        return;
+    }
+
+    document.getElementById("days").innerText =
+        Math.floor(distance / (1000 * 60 * 60 * 24));
+
+    document.getElementById("hours").innerText =
+        Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+
+    document.getElementById("minutes").innerText =
+        Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+
+    document.getElementById("seconds").innerText =
+        Math.floor((distance % (1000 * 60)) / 1000);
+
+}, 1000);
+</script>
+
+</body>
+</html>
